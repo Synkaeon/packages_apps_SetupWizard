@@ -9,7 +9,6 @@ package org.lineageos.setupwizard.settings
 import android.content.Context
 import android.os.Bundle
 import android.os.UserHandle
-import android.text.TextUtils
 import lineageos.hardware.LineageHardwareManager
 import lineageos.providers.LineageSettings
 import org.lineageos.setupwizard.DISABLE_NAV_KEYS
@@ -55,20 +54,12 @@ class LineageSettingsActivity : BaseSetupWizardActivity() {
 
     override val titleResId = R.string.setup_services
 
-    override val iconResId = R.drawable.logo
+    override val iconResId = R.drawable.ic_info
 
     override val itemEntriesResId = R.xml.lineage_settings_items
 
     private fun buildDescription(osName: String): CharSequence =
-        TextUtils.concat(
-            getString(
-                R.string.services_full_description,
-                getString(R.string.services_pp_explanation, osName),
-                getString(R.string.services_find_privacy_policy),
-            ),
-            "\n\n",
-            getText(R.string.services_privacy_policy_uri),
-        )
+        getString(R.string.services_pp_explanation, osName)
 
     private fun updateMetricsOption() {
         val myPageBundle = SetupWizardApp.settingsBundle
